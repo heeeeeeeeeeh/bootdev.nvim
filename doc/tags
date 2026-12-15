@@ -3,6 +3,7 @@ Bootdev.enable()	bootdev.txt	/*Bootdev.enable()*
 Bootdev.options	bootdev.txt	/*Bootdev.options*
 Bootdev.setup()	bootdev.txt	/*Bootdev.setup()*
 Bootdev.toggle()	bootdev.txt	/*Bootdev.toggle()*
+M.login()	bootdev.txt	/*M.login()*
 M.makeDir()	bootdev.txt	/*M.makeDir()*
 M.makeFile()	bootdev.txt	/*M.makeFile()*
 defaults	bootdev.txt	/*defaults*

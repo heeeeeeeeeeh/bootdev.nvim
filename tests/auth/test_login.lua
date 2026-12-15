@@ -7,9 +7,8 @@ local T = MiniTest.new_set({
     pre_case = function()
       child.restart({ "-u", "scripts/minimal_init.lua" })
       child.lua([[
-                require("bootdev").setup({
-                    refresh_token = "rtok",
-                })
+                require("bootdev").setup()
+                require("bootdev.store").options.refresh_token = "rtok"
                 local state = require("bootdev.state")
                 state:init()
                 state:save()

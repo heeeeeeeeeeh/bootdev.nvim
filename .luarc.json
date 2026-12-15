@@ -1,0 +1,14 @@
+{
+    "runtime.version": "LuaJIT",
+    "diagnostics.libraryFiles": "Disable",
+    "diagnostics.ignoredFiles": "Disable",
+    "diagnostics.globals": [
+        "vim",
+        "MiniTest"
+    ],
+    "workspace.library": [
+        "/usr/local/share/nvim/runtime/lua",
+        ".ci/neovim/share/nvim/runtime/lua",
+        "deps/plenary.nvim/lua"
+    ]
+}
