@@ -26,9 +26,18 @@ T["commands"]["login command opens virtual browser and passes its otp to auth.lo
   child.lua([[
         local virtual_browser = { otp = " 123456 " }
         local prompted, captured
-        vim.ui.open = function(url)
-            virtual_browser.url = url
-            return true
+        if vim.fn.has("nvim-0.10") == 1 then
+            vim.ui.open = function(url)
+                virtual_browser.url = url
+                return true
+            end
+        else
+            vim.fn.jobstart = function(command, opts)
+                virtual_browser.url = command[2]
+                virtual_browser.opts = opts
+                virtual_browser.used_legacy = true
+                return 1
+            end
         end
         vim.ui.input = function(_, cb)
             prompted = true
@@ -43,16 +52,24 @@ T["commands"]["login command opens virtual browser and passes its otp to auth.lo
         require("bootdev.commands").init()
         vim.cmd("BootdevLogin")
         _G.__opened = virtual_browser.url
+        _G.__used_legacy = virtual_browser.used_legacy
         _G.__prompted = prompted
         _G.__captured = captured
     ]])
 
   Helpers.expect.equality(child.lua_get("_G.__opened"), "https://boot.dev/cli/login")
+  if vim.fn.has("nvim-0.10") == 0 then
+    Helpers.expect.equality(child.lua_get("_G.__used_legacy"), true)
+  end
   Helpers.expect.equality(child.lua_get("_G.__prompted"), true)
   Helpers.expect.equality(child.lua_get("_G.__captured"), " 123456 ")
 end
 
 T["commands"]["login command reports when opening the login page fails"] = function()
+  if vim.fn.has("nvim-0.10") ~= 1 then
+    MiniTest.skip("vim.ui.open is only available in Neovim 0.10+")
+  end
+
   child.lua([[
         local notified
         vim.ui.open = function()
