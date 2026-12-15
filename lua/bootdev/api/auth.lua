@@ -16,7 +16,6 @@ local function getCurlError(err, scope)
 end
 
 ---Response from POST /v1/auth/otp/login
-
 ---@class bootdev.LoginResponse
 ---@field access_token string Sent as the Bearer token
 ---@field refresh_token string Used to get a new access token
