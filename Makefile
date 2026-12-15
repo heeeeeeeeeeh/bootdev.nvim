@@ -1,5 +1,7 @@
 .SUFFIXES:
 
+.PHONY: deps
+
 all: documentation lint luals test
 
 # runs all the test files.
@@ -20,10 +22,11 @@ test-0.8.3:
 	bob use 0.8.3
 	make test
 
-# installs `mini.nvim`, used for both the tests and documentation.
+# installs `mini.nvim` and `plenary.nvim` for tests and plugin setup.
 deps:
 	@mkdir -p deps
-	git clone --depth 1 https://github.com/echasnovski/mini.nvim deps/mini.nvim
+	test -d deps/mini.nvim || git clone --depth 1 https://github.com/echasnovski/mini.nvim deps/mini.nvim
+	test -d deps/plenary.nvim || git clone --depth 1 https://github.com/nvim-lua/plenary.nvim deps/plenary.nvim
 
 # installs deps before running tests, useful for the CI.
 test-ci: deps test

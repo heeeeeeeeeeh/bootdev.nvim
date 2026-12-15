@@ -1,7 +1,9 @@
 local options = require("bootdev.config").options
 local log = require("bootdev.util.log")
 
-local store_path = options.data_location:joinpath("store.json")
+local function getStorePath()
+  return options.data_location:joinpath("store.json")
+end
 
 ---@class bootdev.StoreOptions
 ---@field refresh_token string?
@@ -15,6 +17,7 @@ local store = {
 
 --- load data from store file if it exists
 store.init = function()
+  local store_path = getStorePath()
   local json
   if store_path:exists() then
     local ok, file = pcall(function()
@@ -37,10 +40,12 @@ store.init = function()
     end
   end
   store.options = vim.tbl_deep_extend("force", defaults, json or {})
+  Bootdev.store = store.options
 end
 
 store.save = function()
   Bootdev.store = store.options
+  local store_path = getStorePath()
   local ok, err = pcall(function()
     store_path:write(vim.json.encode(store.options), "w", 384) -- 0600
   end)

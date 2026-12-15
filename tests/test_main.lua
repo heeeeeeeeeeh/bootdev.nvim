@@ -54,7 +54,8 @@ T["main"]["enable logs in when refresh_token configured"] = function()
         [[
             local Path = require("plenary.path")
             _G.Bootdev.config.data_location = Path:new(%q)
-            _G.Bootdev.config.refresh_token = "rtok"
+            vim.fn.mkdir(%q, "p")
+            require("bootdev.store").set_refresh_token("rtok")
             local calls = { login = 0 }
             package.loaded["bootdev.api.auth"] = {
                 login_with_refresh = function() calls.login = calls.login + 1 end,
@@ -67,6 +68,7 @@ T["main"]["enable logs in when refresh_token configured"] = function()
             main.enable("test_main_enable_refresh")
             _G.__calls = calls
         ]],
+        dir,
         dir
     ))
 
