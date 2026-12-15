@@ -58,7 +58,7 @@ local function makeRequest(method, scope, url, body, finish, headers, auth)
       end
       local ok, json = pcall(vim.json.decode, res.body)
       if not ok then
-        vim.debug(scope, "invaild json")
+log.debug(scope, "invalid json")
         return
       end
       finish(json)
