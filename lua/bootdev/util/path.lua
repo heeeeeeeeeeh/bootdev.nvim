@@ -1,4 +1,4 @@
-M = {}
+local M = {}
 
 ---@param path Path
 M.makeDir = function(path)
