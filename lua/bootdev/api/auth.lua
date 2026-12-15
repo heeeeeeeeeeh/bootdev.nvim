@@ -35,7 +35,7 @@ local function makeRequest(method, scope, url, body, finish, headers, auth)
     log.debug(scope, "Request already running")
     return
   end
-  headers = vim.tbl_deep_extend("force", { content_type = "application_json" }, headers)
+  headers = vim.tbl_deep_extend("force", { content_type = "application/json" }, headers)
 
   if auth then
     headers = vim.tbl_deep_extend(
