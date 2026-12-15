@@ -3,6 +3,7 @@ local state = require("bootdev.state")
 local commands = require("bootdev.commands")
 local options = require("bootdev.config").options
 local auth = require("bootdev.api.auth")
+local store = require("bootdev.store")
 local makeDataDir = require("bootdev.util.path").makeDir
 
 -- internal methods
@@ -40,6 +41,7 @@ function main.enable(scope)
     log.debug(scope, err)
   end
 
+  store.init()
   state.set_enabled(state)
 
   -- saves the state globally to `_G.Bootdev.state`

@@ -73,8 +73,8 @@ local function makeRequest(method, scope, url, body, finish, headers, auth)
 end
 
 M.login = function(code)
-  code = vim.trim(code)
-  if not code then
+  code = type(code) == "string" and vim.trim(code) or ""
+  if code == "" then
     log.debug("auth.login", "Provide a code")
     return
   end

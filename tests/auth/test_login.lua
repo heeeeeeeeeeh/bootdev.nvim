@@ -49,6 +49,25 @@ T["auth"]["login posts otp and stores access token"] = function()
   Helpers.expect.state(child, "pending", false)
 end
 
+T["auth"]["login ignores canceled and blank otp input"] = function()
+  child.lua([[
+        local calls = 0
+        package.loaded["plenary.curl"] = {
+            post = function()
+                calls = calls + 1
+            end,
+        }
+        package.loaded["bootdev.api.auth"] = nil
+        local auth = require("bootdev.api.auth")
+        auth.login(nil)
+        auth.login("   ")
+        _G.__calls = calls
+    ]])
+
+  Helpers.expect.equality(child.lua_get("_G.__calls"), 0)
+  Helpers.expect.state(child, "pending", false)
+end
+
 T["auth"]["login_with_refresh sends refresh header"] = function()
   child.lua([[
         local calls = {}
