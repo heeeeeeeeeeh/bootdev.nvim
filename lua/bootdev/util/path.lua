@@ -1,4 +1,3 @@
-local a = require("plenary.async")
 M = {}
 
 ---@param path Path
