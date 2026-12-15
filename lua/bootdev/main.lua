@@ -43,7 +43,6 @@ function main.enable(scope)
   end
 
   store.init()
-  end
 
   state.set_enabled(state)
 
