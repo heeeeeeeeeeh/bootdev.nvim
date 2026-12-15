@@ -8,7 +8,11 @@ local T = MiniTest.new_set({
       child.restart({ "-u", "scripts/minimal_init.lua" })
       child.lua([[
                 require("bootdev").setup()
+<<<<<<< HEAD
                 require("bootdev.store").set_refresh_token("rtok")
+=======
+                require("bootdev.store").options.refresh_token = "rtok"
+>>>>>>> c3cce2f (fix: restore LuaLS CI configuration)
                 local state = require("bootdev.state")
                 state:init()
                 state:save()
