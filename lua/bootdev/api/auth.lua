@@ -12,13 +12,6 @@ local function getCurlError(err, scope)
   log.notify(scope, vim.log.levels.ERROR, false, err.message)
 end
 
----@param method string HTTP Method of request
----@param scope string Function which was called
----@param url string
----@param body string
----@param finish function Function to call when server responses
----@param headers table
----@param auth boolean add Auth header
 ---Response from POST /v1/auth/otp/login
 
 ---@class bootdev.LoginResponse
@@ -30,8 +23,13 @@ end
 ---@field email string       -- placeholder
 ---@field handle? string     -- placeholder; ? means it may be nil
 
---- Login to bootdev with otp code
----@param code string OTP code
+---@param method string HTTP Method of request
+---@param scope string Function which was called
+---@param url string
+---@param body string|table
+---@param finish function Function to call when server responses
+---@param headers table
+---@param auth boolean add Auth header
 local function makeRequest(method, scope, url, body, finish, headers, auth)
   if state.pending then
     log.debug(scope, "Request already running")
@@ -72,6 +70,8 @@ local function makeRequest(method, scope, url, body, finish, headers, auth)
   })
 end
 
+--- Login to bootdev with otp code
+---@param code string OTP code
 M.login = function(code)
   code = type(code) == "string" and vim.trim(code) or ""
   if code == "" then
@@ -99,7 +99,7 @@ M.login = function(code)
 end
 
 M.login_with_refresh = function()
-  local refresh_token = _G.Bootdev.config.refresh_token
+  local refresh_token = store.get_refresh_token()
   if not refresh_token then
     log.debug("auth.login_with_refresh", "need refresh_token")
   end
@@ -120,7 +120,7 @@ M.login_with_refresh = function()
 end
 
 M.logout = function()
-  local refresh_token = _G.Bootdev.config.refresh_token
+  local refresh_token = store.get_refresh_token()
   if not refresh_token then
     log.debug("auth.logut", "need refresh_token")
   end
