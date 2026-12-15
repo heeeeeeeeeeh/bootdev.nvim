@@ -1,5 +1,5 @@
 local store = require("bootdev.store")
-M = {}
+local M = {}
 local log = require("bootdev.util.log")
 local curl = require("plenary.curl")
 local options = require("bootdev.config").options
