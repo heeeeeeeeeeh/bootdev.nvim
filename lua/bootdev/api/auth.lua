@@ -4,7 +4,10 @@ local log = require("bootdev.util.log")
 local curl = require("plenary.curl")
 local options = require("bootdev.config").options
 local state = require("bootdev.state")
-local auth_url = options.api_url .. "v1/auth/"
+
+local getAuthUrl = function()
+  return options.api_url .. "v1/auth/"
+end
 
 local function getCurlError(err, scope)
   state.pending = false
@@ -58,7 +61,7 @@ local function makeRequest(method, scope, url, body, finish, headers, auth)
       end
       local ok, json = pcall(vim.json.decode, res.body)
       if not ok then
-log.debug(scope, "invalid json")
+        log.debug(scope, "invalid json")
         return
       end
       finish(json)
@@ -81,7 +84,7 @@ M.login = function(code)
   makeRequest(
     "post",
     "auth.login",
-    auth_url .. "otp/login",
+    getAuthUrl() .. "otp/login",
     vim.json.encode({
       otp = code,
     }),
@@ -100,14 +103,14 @@ end
 
 M.login_with_refresh = function()
   local refresh_token = store.get_refresh_token()
-if not refresh_token then
+  if not refresh_token then
     log.debug("auth.login_with_refresh", "need refresh_token")
     return
   end
   makeRequest(
     "post",
     "auth.login_with_refresh",
-    auth_url .. "refresh",
+    getAuthUrl() .. "refresh",
     {},
     ---@param data bootdev.LoginResponse
     function(data)
@@ -122,7 +125,7 @@ end
 
 M.logout = function()
   local refresh_token = store.get_refresh_token()
-if not refresh_token then
+  if not refresh_token then
     log.debug("auth.logout", "need refresh_token")
     return
   end
@@ -130,7 +133,7 @@ if not refresh_token then
   makeRequest(
     "post",
     "auth.login_with_refresh",
-    auth_url .. "logout",
+    getAuthUrl() .. "logout",
     {},
     ---@param data bootdev.LoginResponse
     function(data)
