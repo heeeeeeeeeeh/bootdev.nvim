@@ -10,7 +10,7 @@ M.loginCmd = function()
   else
     cmd = vim.fn.jobstart({ "xdg-open", url }, { detach = true })
   end
-if not cmd or (type(cmd) == "number" and cmd <= 0) then
+  if not cmd or (type(cmd) == "number" and cmd <= 0) then
     vim.notify(
       "Open this URL to log in: " .. url .. " (" .. tostring(err) .. ")",
       vim.log.levels.WARN
