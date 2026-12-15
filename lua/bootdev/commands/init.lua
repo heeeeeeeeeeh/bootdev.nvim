@@ -1,4 +1,4 @@
-M = {}
+local M = {}
 
 M.init = function()
   vim.api.nvim_create_user_command(
