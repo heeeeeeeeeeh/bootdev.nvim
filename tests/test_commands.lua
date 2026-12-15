@@ -3,27 +3,27 @@ local Helpers = dofile("tests/helpers.lua")
 local child = Helpers.new_child_neovim()
 
 local T = MiniTest.new_set({
-    hooks = {
-        pre_case = function()
-            child.restart({ "-u", "scripts/minimal_init.lua" })
-            child.lua([[require("bootdev").setup()]])
-        end,
-        post_once = child.stop,
-    },
+  hooks = {
+    pre_case = function()
+      child.restart({ "-u", "scripts/minimal_init.lua" })
+      child.lua([[require("bootdev").setup()]])
+    end,
+    post_once = child.stop,
+  },
 })
 
 T["commands"] = MiniTest.new_set()
 
 T["commands"]["init registers BootdevLogin and remove unregisters it"] = function()
-    child.lua([[require("bootdev.commands").init()]])
-    Helpers.expect.equality(child.lua_get("vim.fn.exists(':BootdevLogin')"), 2)
+  child.lua([[require("bootdev.commands").init()]])
+  Helpers.expect.equality(child.lua_get("vim.fn.exists(':BootdevLogin')"), 2)
 
-    child.lua([[require("bootdev.commands").remove()]])
-    Helpers.expect.equality(child.lua_get("vim.fn.exists(':BootdevLogin')"), 0)
+  child.lua([[require("bootdev.commands").remove()]])
+  Helpers.expect.equality(child.lua_get("vim.fn.exists(':BootdevLogin')"), 0)
 end
 
 T["commands"]["login command opens virtual browser and passes its otp to auth.login"] = function()
-    child.lua([[
+  child.lua([[
         local virtual_browser = { otp = " 123456 " }
         local prompted, captured
         vim.ui.open = function(url)
@@ -47,13 +47,13 @@ T["commands"]["login command opens virtual browser and passes its otp to auth.lo
         _G.__captured = captured
     ]])
 
-    Helpers.expect.equality(child.lua_get("_G.__opened"), "https://boot.dev/cli/login")
-    Helpers.expect.equality(child.lua_get("_G.__prompted"), true)
-    Helpers.expect.equality(child.lua_get("_G.__captured"), " 123456 ")
+  Helpers.expect.equality(child.lua_get("_G.__opened"), "https://boot.dev/cli/login")
+  Helpers.expect.equality(child.lua_get("_G.__prompted"), true)
+  Helpers.expect.equality(child.lua_get("_G.__captured"), " 123456 ")
 end
 
 T["commands"]["login command reports when opening the login page fails"] = function()
-    child.lua([[
+  child.lua([[
         local notified
         vim.ui.open = function()
             return nil, "browser unavailable"
@@ -70,14 +70,14 @@ T["commands"]["login command reports when opening the login page fails"] = funct
         _G.__notified = notified
     ]])
 
-    Helpers.expect.equality(
-        child.lua_get("_G.__notified.message"),
-        "Open this URL to log in: https://boot.dev/cli/login (browser unavailable)"
-    )
-    Helpers.expect.equality(
-        child.lua_get("_G.__notified.level"),
-        child.lua_get("vim.log.levels.WARN")
-    )
+  Helpers.expect.equality(
+    child.lua_get("_G.__notified.message"),
+    "Open this URL to log in: https://boot.dev/cli/login (browser unavailable)"
+  )
+  Helpers.expect.equality(
+    child.lua_get("_G.__notified.level"),
+    child.lua_get("vim.log.levels.WARN")
+  )
 end
 
 return T
