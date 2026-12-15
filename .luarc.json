@@ -1,14 +1,28 @@
 {
+    "codeLens.enable": true,
+    "completion.autoRequire": true,
     "runtime.version": "LuaJIT",
+    "runtime.path": [
+        "?.lua",
+        "?/init.lua"
+    ],
+    "runtime.pathStrict": true,
+    "hint.enable": true,
+    "hint.semicolon": "Disable",
     "diagnostics.libraryFiles": "Disable",
     "diagnostics.ignoredFiles": "Disable",
     "diagnostics.globals": [
         "vim",
         "MiniTest"
     ],
+    "workspace.checkThirdParty": false,
+    "workspace.ignoreDir": [
+        "/lua"
+    ],
     "workspace.library": [
         "/usr/local/share/nvim/runtime/lua",
         ".ci/neovim/share/nvim/runtime/lua",
-        "deps/plenary.nvim/lua"
+        "deps/plenary.nvim/lua",
+        "${3rd}/luv/library"
     ]
 }
