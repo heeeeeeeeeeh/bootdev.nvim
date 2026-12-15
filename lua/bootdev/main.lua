@@ -1,5 +1,6 @@
 local log = require("bootdev.util.log")
 local state = require("bootdev.state")
+local commands = require("bootdev.commands")
 
 -- internal methods
 local main = {}
@@ -35,6 +36,7 @@ function main.enable(scope)
 
     -- saves the state globally to `_G.Bootdev.state`
     state.save(state)
+    commands.init()
 end
 
 --- Disables the plugin for the given tab, clear highlight groups and autocmds, closes side buffers and resets the internal state.
@@ -52,6 +54,7 @@ function main.disable(scope)
 
     -- saves the state globally to `_G.Bootdev.state`
     state.save(state)
+    commands.remove()
 end
 
 return main
