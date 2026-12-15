@@ -20,7 +20,7 @@ M.makeFile = function(path)
       path:touch()
     end)
     if not ok then
-      return "Failed to make file" .. path:absolute() .. tostring(err)
+      return "Failed to make file " .. path:absolute() .. ": " .. tostring(err)
     end
   end
   return nil
