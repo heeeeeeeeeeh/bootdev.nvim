@@ -35,6 +35,7 @@ function main.enable(scope)
 
     return
   end
+  local err = makeDataDir(options.data_location)
   if err ~= nil then
     log.notify(scope, vim.log.levels.ERROR, true, "Could not init plugin")
     log.debug(scope, err)
