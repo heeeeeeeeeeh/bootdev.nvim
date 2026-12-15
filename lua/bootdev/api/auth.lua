@@ -100,8 +100,9 @@ end
 
 M.login_with_refresh = function()
   local refresh_token = store.get_refresh_token()
-  if not refresh_token then
+if not refresh_token then
     log.debug("auth.login_with_refresh", "need refresh_token")
+    return
   end
   makeRequest(
     "post",
