@@ -3,3 +3,16 @@ Bootdev.enable()	bootdev.txt	/*Bootdev.enable()*
 Bootdev.options	bootdev.txt	/*Bootdev.options*
 Bootdev.setup()	bootdev.txt	/*Bootdev.setup()*
 Bootdev.toggle()	bootdev.txt	/*Bootdev.toggle()*
+M.makeDir()	bootdev.txt	/*M.makeDir()*
+M.makeFile()	bootdev.txt	/*M.makeFile()*
+defaults	bootdev.txt	/*defaults*
+makeRequest()	bootdev.txt	/*makeRequest()*
+state	bootdev.txt	/*state*
+state:get_enabled()	bootdev.txt	/*state:get_enabled()*
+state:init()	bootdev.txt	/*state:init()*
+state:save()	bootdev.txt	/*state:save()*
+state:set_disabled()	bootdev.txt	/*state:set_disabled()*
+state:set_enabled()	bootdev.txt	/*state:set_enabled()*
+store.get_refresh_token()	bootdev.txt	/*store.get_refresh_token()*
+store.init()	bootdev.txt	/*store.init()*
+store.set_refresh_token()	bootdev.txt	/*store.set_refresh_token()*
