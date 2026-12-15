@@ -27,13 +27,12 @@ end
 
 T["main"]["enable logs in when refresh_token configured"] = function()
   Child.lua(string.format([[
-            require("bootdev.store").set_refresh_token("rtok")
             local calls = { login = 0 }
+            require("bootdev.store").set_refresh_token("rok")
             package.loaded["bootdev.api.auth"] = {
                 login_with_refresh = function() calls.login = calls.login + 1 end,
             }
             require("bootdev.main").disable("test_main_enable_refresh")
-            require("bootdev.store").set_refresh_token("rok")
             package.loaded["bootdev.main"] = nil
             local main = require("bootdev.main")
             main.enable("test_main_enable_refresh")
