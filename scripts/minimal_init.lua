@@ -7,6 +7,15 @@ if #vim.api.nvim_list_uis() == 0 then
     -- Assumed that 'mini.nvim' is stored in 'deps/mini.nvim'
     vim.cmd("set rtp+=deps/mini.nvim")
 
+    -- Add 'plenary.nvim' to 'runtimepath' (dependency used by plugin)
+    local plenary = vim.fs.find("plenary.nvim", { path = vim.fn.stdpath("data"), type = "directory" })[1]
+    if plenary then
+        vim.cmd("set rtp+=" .. plenary)
+    end
+    if vim.fn.isdirectory("deps/plenary.nvim") == 1 then
+        vim.cmd("set rtp+=deps/plenary.nvim")
+    end
+
     -- Set up 'mini.test'
     require("mini.test").setup()
 
