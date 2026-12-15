@@ -1,17 +1,20 @@
 local log = require("bootdev.util.log")
 
-local state = { enabled = false }
+---@class bootdev.State
+---@field enabled boolean
+---@field pending boolean Request being made
+---@field access_token string?
+local state = { enabled = false, pending = false, access_token = nil }
 
 ---Sets the state to its original value.
 ---
----@private
 function state:init()
     self.enabled = false
+    self.pending = false
 end
 
 ---Saves the state in the global _G.Bootdev.state object.
 ---
----@private
 function state:save()
     log.debug("state.save", "saving state globally to _G.Bootdev.state")
 
@@ -20,14 +23,12 @@ end
 
 --- Sets the global state as enabled.
 ---
----@private
 function state:set_enabled()
     self.enabled = true
 end
 
 --- Sets the global state as disabled.
 ---
----@private
 function state:set_disabled()
     self.enabled = false
 end
@@ -35,7 +36,6 @@ end
 ---Whether the Bootdev is enabled or not.
 ---
 ---@return boolean: the `enabled` state value.
----@private
 function state:get_enabled()
     return self.enabled
 end
