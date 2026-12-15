@@ -13,6 +13,7 @@
     "diagnostics.ignoredFiles": "Disable",
     "diagnostics.globals": [
         "vim",
+        "Bootdev",
         "MiniTest"
     ],
     "workspace.checkThirdParty": false,
