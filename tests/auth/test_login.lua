@@ -21,6 +21,59 @@ local T = MiniTest.new_set({
 
 T["auth"] = MiniTest.new_set()
 
+T["auth"]["login posts otp and logs in (live)"] = function()
+  if vim.env.BOOTDEV_LIVE_AUTH ~= "1" then
+    MiniTest.skip("set BOOTDEV_LIVE_AUTH=1 to run live login test")
+  end
+  if vim.fn.executable("python") ~= 1 then
+    MiniTest.skip("python not available")
+  end
+  if vim.fn.filereadable("tests/python/get_token.py") ~= 1 then
+    MiniTest.skip("tests/python/get_token.py missing")
+  end
+
+  child.lua([[
+        local Path = require("plenary.path")
+        local dir = vim.fn.tempname()
+        vim.fn.mkdir(dir, "p")
+        _G.Bootdev.config.data_location = Path:new(dir)
+        require("bootdev.store").init()
+
+        local Job = require("plenary.job")
+        local res = Job:new({
+          command = "python",
+          args = { "tests/python/get_token.py" },
+        }):sync(60000)
+        local code = vim.trim(table.concat(res or {}, ""))
+        _G.__otp_err = nil
+        if code == "" then
+          _G.__otp_err = "no otp from tests/python/get_token.py"
+          return
+        end
+
+        package.loaded["bootdev.api.auth"] = nil
+        require("bootdev.api.auth").login(code)
+  ]])
+
+  local otp_err = child.lua_get("_G.__otp_err")
+  if otp_err ~= vim.NIL then
+    MiniTest.skip(tostring(otp_err))
+  end
+
+  local started = vim.wait(2000, function()
+    return child.lua_get("_G.Bootdev.state.pending") == true
+      or child.lua_get("type(_G.Bootdev.state.access_token)") == "string"
+  end, 50)
+  MiniTest.expect.equality(started, true)
+
+  local done = vim.wait(15000, function()
+    return child.lua_get("_G.Bootdev.state.pending") == false
+  end, 100)
+  MiniTest.expect.equality(done, true)
+  Helpers.expect.equality(child.lua_get("type(_G.Bootdev.state.access_token)"), "string")
+  Helpers.expect.equality(child.lua_get("type(require('bootdev.store').options.refresh_token)"), "string")
+end
+
 T["auth"]["login posts otp and stores access token"] = function()
   child.lua([[
         local calls = {}
