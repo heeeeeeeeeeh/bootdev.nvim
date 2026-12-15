@@ -19,13 +19,20 @@ Disables the plugin, clear highlight groups and autocmds, closes side buffers an
                                `Bootdev.options`
 Bootdev configuration with its default values.
 
-Type ~
-`(table)`
+Class ~
+{Bootdev.Config}
+Fields ~
+{debug} `(boolean)` Prints useful logs about what event are triggered, and reasons actions are executed.
+{frontend_url} `(string)` front end url
+{api_url} `(string)`
+{data_location} `(Path)` path to store persistant data
 Default values:
 >lua
   Bootdev.options = {
-      -- Prints useful logs about what event are triggered, and reasons actions are executed.
-      debug = false,
+    debug = false,
+    frontend_url = "https://boot.dev/",
+    api_url = "https://api.boot.dev/",
+    data_location = Path:new(vim.fn.stdpath("data"), "bootdev"),
   }
 
 <
@@ -39,6 +46,122 @@ Parameters ~
 
 Usage ~
 `require("bootdev").setup()` (add `{}` with your |Bootdev.options| table)
+
+
+==============================================================================
+------------------------------------------------------------------------------
+                                                                         *state*
+                                    `state`
+Class ~
+{bootdev.State}
+Fields ~
+{enabled} `(boolean)`
+{pending} `(boolean)` Request being made
+{access_token} `(string?)`
+
+------------------------------------------------------------------------------
+                                                                  *state:init()*
+                                 `state:init`()
+the state to its original value.
+
+------------------------------------------------------------------------------
+                                                                  *state:save()*
+                                 `state:save`()
+the state in the global _G.Bootdev.state object.
+
+------------------------------------------------------------------------------
+                                                           *state:set_enabled()*
+                             `state:set_enabled`()
+Sets the global state as enabled.
+
+------------------------------------------------------------------------------
+                                                          *state:set_disabled()*
+                             `state:set_disabled`()
+Sets the global state as disabled.
+
+------------------------------------------------------------------------------
+                                                           *state:get_enabled()*
+                             `state:get_enabled`()
+the Bootdev is enabled or not.
+
+Return ~
+`(boolean)`: the `enabled` state value.
+
+
+==============================================================================
+------------------------------------------------------------------------------
+                                                                      *defaults*
+                                   `defaults`
+Class ~
+{bootdev.StoreOptions}
+Fields ~
+{refresh_token} `(string?)`
+
+------------------------------------------------------------------------------
+                                                                  *store.init()*
+                                 `store.init`()
+load data from store file if it exists
+
+------------------------------------------------------------------------------
+                                                     *store.set_refresh_token()*
+                       `store.set_refresh_token`({token})
+Parameters ~
+{token} `(string?)` nil clears the token
+
+------------------------------------------------------------------------------
+                                                     *store.get_refresh_token()*
+                          `store.get_refresh_token`()
+Return ~
+`(string)` `(optional)` nil
+
+
+==============================================================================
+------------------------------------------------------------------------------
+Parameters ~
+{method} `(string)` HTTP Method of request
+{scope} `(string)` Function which was called
+{url} `(string)`
+{body} `(string)`
+{finish} `(function)` Function to call when server responses
+{headers} `(table)`
+{auth} `(boolean)` add Auth header
+from POST /v1/auth/otp/login
+
+------------------------------------------------------------------------------
+Class ~
+{bootdev.LoginResponse}
+Fields ~
+{access_token} `(string)` Sent as the Bearer token
+{refresh_token} `(string)` Used to get a new access token
+
+------------------------------------------------------------------------------
+Class ~
+{bootdev.User}
+Fields ~
+{id} `(string)`          -- placeholder
+{email} `(string)`       -- placeholder
+{handle} `(optional)` `(string)`     -- placeholder; ? means it may be nil
+
+------------------------------------------------------------------------------
+                                                                 *makeRequest()*
+  `makeRequest`({method}, {scope}, {url}, {body}, {finish}, {headers}, {auth})
+Login to bootdev with otp code
+Parameters ~
+{code} `(string)` OTP code
+
+
+==============================================================================
+------------------------------------------------------------------------------
+                                                                   *M.makeDir()*
+                              `M.makeDir`({path})
+Parameters ~
+{path} `(Path)`
+
+------------------------------------------------------------------------------
+                                                                  *M.makeFile()*
+                              `M.makeFile`({path})
+Parameters ~
+{path} `(Path)`
 
 
  vim:tw=78:ts=8:noet:ft=help:norl:
