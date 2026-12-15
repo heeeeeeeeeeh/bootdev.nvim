@@ -68,7 +68,7 @@ local function makeRequest(method, scope, url, body, finish, headers, auth)
       state:save()
     end,
     on_error = function(err)
-      getCurlError(err, "auth.login")
+      getCurlError(err, scope)
     end,
   })
 end
