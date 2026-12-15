@@ -51,7 +51,10 @@ jobs:
       - lint
       - documentation
     runs-on: ubuntu-latest
-    timeout-minutes: 1
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    environment: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3') && 'Github creds' || null }}
     strategy:
       matrix:
         neovim_version: ['v0.9.5', 'v0.10.1', 'v0.11.3']
@@ -78,6 +81,16 @@ jobs:
           neovim: true
           version: ${{ matrix.neovim_version }}
 
+      - name: setup Python for live auth
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: install Python auth dependencies
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3'
+        run: python -m pip install "pyotp>=2.12.5" "selenium>=4.55.0"
+
       - name: run luals
         run: |
           export PATH="${PWD}/.ci/lua-ls/bin:${PATH}"
@@ -86,45 +99,11 @@ jobs:
 
       - name: run tests
         run: make test-ci
-
-  tests-live-auth:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs:
-      - tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    environment: Github creds
-    env:
-      BOOTDEV_USERNAME: ${{ secrets.BOOTDEV_USERNAME }}
-      BOOTDEV_PASSWORD: ${{ secrets.BOOTDEV_PASSWORD }}
-      BOOTDEV_OTP: ${{ secrets.BOOTDEV_OTP }}
-      BOOTDEV_LIVE_AUTH: 1
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.14"
-
-      - name: install Python test dependencies
-        run: python -m pip install "pyotp>=2.12.5" "selenium>=4.55.0"
-
-      - name: setup neovim
-        uses: rhysd/action-setup-vim@v1
-        with:
-          neovim: true
-          version: v0.11.3
-
-      - name: run tests
-        run: |
-          if [[ -z "$BOOTDEV_USERNAME" || -z "$BOOTDEV_PASSWORD" || -z "$BOOTDEV_OTP" ]]; then
-            echo "GitHub auth secrets are not configured; skipping the live auth test."
-            unset BOOTDEV_LIVE_AUTH
-          fi
-          make test-ci
+        env:
+          BOOTDEV_USERNAME: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3' && secrets.BOOTDEV_USERNAME || '' }}
+          BOOTDEV_PASSWORD: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3' && secrets.BOOTDEV_PASSWORD || '' }}
+          BOOTDEV_OTP: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3' && secrets.BOOTDEV_OTP || '' }}
+          BOOTDEV_LIVE_AUTH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3' && secrets.BOOTDEV_USERNAME != '' && secrets.BOOTDEV_PASSWORD != '' && secrets.BOOTDEV_OTP != '' && '1' || '' }}
 
   tests-nightly:
     needs:
