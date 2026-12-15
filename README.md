@@ -47,9 +47,9 @@ _[GIF version of the showcase video for mobile users](SHOWCASE_GIF_LINK)_
 
 ```lua
 -- stable version
-use {"bootdev.nvim", tag = "*" }
+use {"bootdev.nvim", tag = "*", requires = {"nvim-lua/plenary.nvim"}}
 -- dev version
-use {"bootdev.nvim"}
+use {"bootdev.nvim", requires = {"nvim-lua/plenary.nvim"}}
 ```
 
 </td>
@@ -64,8 +64,10 @@ use {"bootdev.nvim"}
 
 ```lua
 -- stable version
+Plug "nvim-lua/plenary.nvim"
 Plug "bootdev.nvim", { "tag": "*" }
 -- dev version
+Plug "nvim-lua/plenary.nvim"
 Plug "bootdev.nvim"
 ```
 
@@ -81,9 +83,16 @@ Plug "bootdev.nvim"
 
 ```lua
 -- stable version
-require("lazy").setup({{"bootdev.nvim", version = "*"}})
+require("lazy").setup({{
+    "bootdev.nvim",
+    version = "*",
+    dependencies = {"nvim-lua/plenary.nvim"},
+}})
 -- dev version
-require("lazy").setup({"bootdev.nvim"})
+require("lazy").setup({{
+    "bootdev.nvim",
+    dependencies = {"nvim-lua/plenary.nvim"},
+}})
 ```
 
 </td>
