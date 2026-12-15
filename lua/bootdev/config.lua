@@ -9,7 +9,7 @@ local Bootdev = {}
 ---@field debug boolean Prints useful logs about what event are triggered, and reasons actions are executed.
 ---@field frontend_url string front end url
 ---@field api_url string
----@field data_location Path path to store persistant data
+---@field data_location Path path to store persistent data
 --- Default values:
 ---@eval return MiniDoc.afterlines_to_code(MiniDoc.current.eval_section)
 Bootdev.options = {
