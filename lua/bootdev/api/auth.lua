@@ -122,8 +122,9 @@ end
 
 M.logout = function()
   local refresh_token = store.get_refresh_token()
-  if not refresh_token then
-    log.debug("auth.logut", "need refresh_token")
+if not refresh_token then
+    log.debug("auth.logout", "need refresh_token")
+    return
   end
 
   makeRequest(
