@@ -8,11 +8,7 @@ local T = MiniTest.new_set({
       child.restart({ "-u", "scripts/minimal_init.lua" })
       child.lua([[
                 require("bootdev").setup()
-<<<<<<< HEAD
                 require("bootdev.store").set_refresh_token("rtok")
-=======
-                require("bootdev.store").options.refresh_token = "rtok"
->>>>>>> c3cce2f (fix: restore LuaLS CI configuration)
                 local state = require("bootdev.state")
                 state:init()
                 state:save()
@@ -74,7 +70,10 @@ T["auth"]["login posts otp and logs in (live)"] = function()
   end, 100)
   MiniTest.expect.equality(done, true)
   Helpers.expect.equality(child.lua_get("type(_G.Bootdev.state.access_token)"), "string")
-  Helpers.expect.equality(child.lua_get("type(require('bootdev.store').options.refresh_token)"), "string")
+  Helpers.expect.equality(
+    child.lua_get("type(require('bootdev.store').options.refresh_token)"),
+    "string"
+  )
 end
 
 T["auth"]["login posts otp and stores access token"] = function()
