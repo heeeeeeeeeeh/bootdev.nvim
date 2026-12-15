@@ -25,7 +25,7 @@ Fields ~
 {debug} `(boolean)` Prints useful logs about what event are triggered, and reasons actions are executed.
 {frontend_url} `(string)` front end url
 {api_url} `(string)`
-{data_location} `(Path)` path to store persistant data
+{data_location} `(Path)` path to store persistent data
 Default values:
 >lua
   Bootdev.options = {
