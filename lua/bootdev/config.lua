@@ -16,7 +16,7 @@ Bootdev.options = {
   debug = false,
   frontend_url = "https://boot.dev/",
   api_url = "https://api.boot.dev/",
-  data_location = Path:new(vim.fn.stdpath("data"), "bootdev"),
+  data_location = vim.fn.stdpath("data") .. "/" .. "bootdev",
 }
 
 ---@private
