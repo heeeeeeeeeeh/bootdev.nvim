@@ -1,0 +1,35 @@
+name: PR Agent
+on:
+  pull_request:
+    types: [opened, reopened, ready_for_review]
+  issue_comment:
+
+jobs:
+  pr_agent_job:
+    if: ${{ github.event.sender.type != 'Bot' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    name: Run PR Agent
+    steps:
+      - name: PR Agent action step
+        uses: the-pr-agent/pr-agent@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          # Local model via llama-cpp-python (OpenAI-compatible)
+          config.model: "openai/local-model"
+          config.fallback_models: '[]'
+          config.custom_model_max_tokens: "32768"   # must not exceed your --n_ctx
+          OPENAI_KEY: ${{ secrets.LLAMA_API_KEY }}
+          OPENAI.API_BASE: "https://desktop-0jebhrp.tail59c781.ts.net/v1"
+
+          # Local models are slow and benefit from extra prompt examples
+          config.ai_timeout: "600"
+          config.duplicate_prompt_examples: "true"
+
+          github_action_config.auto_review: "true"
+          github_action_config.auto_describe: "true"
+          github_action_config.auto_improve: "true"
