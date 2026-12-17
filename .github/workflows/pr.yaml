@@ -50,6 +50,8 @@ jobs:
             -e "config.enable_auto_approval=true" \
             -e "config.enable_comment_approval=true" \
             -e "config.auto_approve_for_no_suggestions=true" \
+            -e "pr_reviewer.require_merge_recommendation=true" \
+            -e "pr_reviewer.persistent_finding_state=false" \
             -e "github_action_config.auto_review=true" \
             -e "github_action_config.auto_describe=true" \
             -e "github_action_config.auto_improve=true" \
