@@ -11,7 +11,7 @@ from selenium.common.exceptions import TimeoutException
 from pyotp.totp import TOTP
 
 options = webdriver.ChromeOptions()
-options.add_argument("--headless=new")
+# options.add_argument("--headless=new")
 # options.add_argument("--window-size=1920,1080")
 chrome = webdriver.Chrome(options=options)
 for name in ("loopback-network", "clipboard-read", "clipboard-write"):
@@ -77,7 +77,7 @@ def github_login():
 def get_code():
     chrome.get("https://boot.dev/cli/login")
     elem = WebDriverWait(chrome, 15).until(
-        EC.element_to_be_clickable(
+        EC.visibility_of_element_located(
             (By.XPATH, "//button[@aria-label='Copy to clipboard']")
         )
     )
@@ -88,7 +88,8 @@ def get_code():
 def main():
     click_sign_in_button()
     github_login()
-    print(get_code(), end="")
+    environ["BOOTDEV_OTP_CODE"] = get_code()
+    print(get_code())
 
 
 if __name__ == "__main__":
