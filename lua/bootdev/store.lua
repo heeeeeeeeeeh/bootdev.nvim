@@ -1,8 +1,9 @@
 local options = require("bootdev.config").options
 local log = require("bootdev.util.log")
+local Path = require("plenary.path")
 
 local function getStorePath()
-  return options.data_location:joinpath("store.json")
+  return Path:new(options.data_location):joinpath("store.json")
 end
 
 ---@class bootdev.StoreOptions
