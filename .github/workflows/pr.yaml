@@ -14,22 +14,32 @@ jobs:
       pull-requests: write
     name: Run PR Agent
     steps:
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Check llama server is reachable
+        env:
+          LLAMA_API_KEY: ${{ secrets.LLAMA_API_KEY }}
+        run: |
+          curl -sS --max-time 30 \
+            -H "Authorization: Bearer $LLAMA_API_KEY" \
+            https://desktop-0jebhrp.tail59c781.ts.net/v1/models
+
       - name: PR Agent action step
         uses: the-pr-agent/pr-agent@main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-          # Local model via llama-cpp-python (OpenAI-compatible)
           config.model: "openai/local-model"
           config.fallback_models: '[]'
-          config.custom_model_max_tokens: "32768"   # must not exceed your --n_ctx
+          config.custom_model_max_tokens: "32768"
           OPENAI_KEY: ${{ secrets.LLAMA_API_KEY }}
           OPENAI.API_BASE: "https://desktop-0jebhrp.tail59c781.ts.net/v1"
-
-          # Local models are slow and benefit from extra prompt examples
           config.ai_timeout: "600"
           config.duplicate_prompt_examples: "true"
-
           github_action_config.auto_review: "true"
           github_action_config.auto_describe: "true"
           github_action_config.auto_improve: "true"
