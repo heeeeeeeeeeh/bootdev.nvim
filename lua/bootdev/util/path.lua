@@ -1,7 +1,11 @@
 local M = {}
+local Path = require("plenary.path")
 
 ---@param path Path
 M.makeDir = function(path)
+  if type(path) == "string" then
+    path = Path:new(path)
+  end
   if not path:exists() then
     local ok, err = pcall(function()
       path:mkdir()
@@ -15,6 +19,10 @@ end
 
 ---@param path Path
 M.makeFile = function(path)
+  if type(path) == "string" then
+    path = Path:new(path)
+  end
+
   if not path:exists() then
     local ok, err = pcall(function()
       path:touch()
