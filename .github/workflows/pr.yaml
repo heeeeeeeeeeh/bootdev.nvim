@@ -44,7 +44,7 @@ jobs:
             -v "$GITHUB_EVENT_PATH:$GITHUB_EVENT_PATH:ro" \
             -e "config.model=openai/local-model" \
             -e "config.fallback_models=[]" \
-            -e "config.custom_model_max_tokens=32768" \
+            -e "config.custom_model_max_tokens=48000" \
             -e "OPENAI.API_BASE=https://llama-server.tail59c781.ts.net/v1" \
             -e "config.ai_timeout=600" \
             -e "config.duplicate_prompt_examples=true" \
