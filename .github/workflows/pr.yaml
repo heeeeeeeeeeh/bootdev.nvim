@@ -29,18 +29,26 @@ jobs:
             -H "Authorization: Bearer $LLAMA_API_KEY" \
             https://llama-server.tail59c781.ts.net/v1/models
 
-      - name: PR Agent action step
-        uses: the-pr-agent/pr-agent@main
+      - name: PR Agent (host network)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          config.model: "openai/local-model"
-          github_action_config.pr_actions: '["opened", "reopened", "ready_for_review", "synchronize"]'
-          config.fallback_models: '[]'
-          config.custom_model_max_tokens: "32768"
           OPENAI_KEY: ${{ secrets.LLAMA_API_KEY }}
-          OPENAI.API_BASE: "llama-server.tail59c781.ts.net/v1"
-          config.ai_timeout: "600"
-          config.duplicate_prompt_examples: "true"
-          github_action_config.auto_review: "true"
-          github_action_config.auto_describe: "true"
-          github_action_config.auto_improve: "true"
+        run: |
+          docker run --rm --network host \
+            -e GITHUB_TOKEN -e OPENAI_KEY \
+            -e GITHUB_EVENT_NAME -e GITHUB_EVENT_PATH \
+            -e GITHUB_REPOSITORY -e GITHUB_REF -e GITHUB_SHA \
+            -e GITHUB_ACTOR -e GITHUB_API_URL -e GITHUB_SERVER_URL \
+            -e GITHUB_RUN_ID -e GITHUB_WORKFLOW -e GITHUB_JOB \
+            -v "$GITHUB_EVENT_PATH:$GITHUB_EVENT_PATH:ro" \
+            -e "config.model=openai/local-model" \
+            -e "config.fallback_models=[]" \
+            -e "config.custom_model_max_tokens=32768" \
+            -e "OPENAI.API_BASE=https://desktop-0jebhrp.tail59c781.ts.net/v1" \
+            -e "config.ai_timeout=600" \
+            -e "config.duplicate_prompt_examples=true" \
+            -e "github_action_config.auto_review=true" \
+            -e "github_action_config.auto_describe=true" \
+            -e "github_action_config.auto_improve=true" \
+            -e 'github_action_config.pr_actions=["opened","reopened","ready_for_review","synchronize"]' \
+            pragent/pr-agent:github_action
