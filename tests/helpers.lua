@@ -75,9 +75,28 @@ Helpers.expect.no_match = MiniTest.new_expectation("no string matching", functio
   return str:find(pattern) == nil
 end, error_message)
 
--- Monkey-patch `MiniTest.new_child_neovim` with helpful wrappers
+---@class BootdevChild : MiniTest.child
+---@field wait fun(ms?: integer)
+---@field nnp fun(keys: string)
+---@field get_wins_in_tab fun(tab?: integer): integer[]
+---@field list_buffers fun(): integer[]
+---@field setup fun()
+---@field get_current_win fun(): integer
+---@field set_lines fun(arr: string|string[], start?: integer, finish?: integer)
+---@field get_lines fun(start?: integer, finish?: integer): string[]
+---@field set_cursor fun(line: integer, column: integer, win_id?: integer)
+---@field get_cursor fun(win_id?: integer): integer[]
+---@field set_size fun(lines?: integer, columns?: integer)
+---@field get_size fun(): integer[]
+---@field expect_visual_marks fun(first: integer|integer[], last: integer|integer[])
+---@field expect_screenshot fun(opts?: table, path?: string, screenshot_opts?: table)
+---@field loop table
+--
+--
+---@return BootdevChild
 Helpers.new_child_neovim = function()
   local child = MiniTest.new_child_neovim()
+  ---@cast child BootdevChild
 
   local prevent_hanging = function(method)
     if not child.is_blocked() then
