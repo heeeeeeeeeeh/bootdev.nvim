@@ -3,6 +3,7 @@ on:
   pull_request:
     types: [opened, reopened, ready_for_review, synchronize]
   issue_comment:
+  pull_request_review_comment:
 
 jobs:
   pr_agent_job:
