@@ -47,6 +47,7 @@ jobs:
             -e "OPENAI.API_BASE=https://llama-server.tail59c781.ts.net/v1" \
             -e "config.ai_timeout=600" \
             -e "config.duplicate_prompt_examples=true" \
+            -e "config.enable_auto_approval=true" \
             -e "config.enable_comment_approval=true" \
             -e "config.auto_approve_for_no_suggestions=true" \
             -e "github_action_config.auto_review=true" \
