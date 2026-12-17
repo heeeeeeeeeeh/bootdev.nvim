@@ -27,7 +27,7 @@ jobs:
         run: |
           curl -sS --max-time 30 \
             -H "Authorization: Bearer $LLAMA_API_KEY" \
-            https://desktop-0jebhrp.tail59c781.ts.net/v1/models
+            llama-server.tail59c781.ts.net/v1/models
 
       - name: PR Agent action step
         uses: the-pr-agent/pr-agent@main
