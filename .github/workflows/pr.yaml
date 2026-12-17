@@ -34,6 +34,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           config.model: "openai/local-model"
+          github_action_config.pr_actions: '["opened", "reopened", "ready_for_review", "synchronize"]'
           config.fallback_models: '[]'
           config.custom_model_max_tokens: "32768"
           OPENAI_KEY: ${{ secrets.LLAMA_API_KEY }}
