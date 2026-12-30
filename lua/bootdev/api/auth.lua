@@ -6,13 +6,13 @@ local options = require("bootdev.config").options
 local state = require("bootdev.state")
 
 local getAuthUrl = function()
-  return options.api_url .. "v1/auth/"
+  return options.api_url .. "auth/"
 end
 
 local function getCurlError(err, scope)
   state.pending = false
   state:save()
-  log.notify(scope, vim.log.levels.ERROR, false, err.message)
+  error(string.format("bootdev.nvim@%s: %s", scope, err.message))
 end
 
 ---Response from POST /v1/auth/otp/login
@@ -26,14 +26,29 @@ end
 ---@field email string       -- placeholder
 ---@field handle? string     -- placeholder; ? means it may be nil
 
----@param method string HTTP Method of request
+local handleRes = function(res, scope)
+  state.pending = false
+  if res.status ~= 200 then
+    local body = res.body or ""
+    error(string.format("bootdev.nvim@%s: %s", scope, vim.print(body)))
+  end
+  local ok, json = pcall(vim.json.decode, res.body)
+  if not ok then
+    error(string.format("bootdev.nvim@%s", scope))
+  end
+  state:save()
+  return json
+end
+
+---@param method "get" | "post" HTTP Method of request
 ---@param scope string Function which was called
 ---@param url string
 ---@param body string|table
----@param finish function Function to call when server responses
+---@param finish function? Function to call when server responses
 ---@param headers table
 ---@param auth boolean add Auth header
-local function makeRequest(method, scope, url, body, finish, headers, auth)
+---@return any
+M.makeRequest = function(method, scope, url, body, finish, headers, auth)
   if state.pending then
     log.debug(scope, "Request already running")
     return
@@ -49,28 +64,26 @@ local function makeRequest(method, scope, url, body, finish, headers, auth)
   end
   state.pending = true
   state:save()
-  curl[method](url, {
+  local callback
+  if finish ~= nil then
+    callback = function(res)
+      local json = handleRes(res, scope)
+      finish(json)
+    end
+  else
+    callback = nil
+  end
+  local res = curl[method](url, {
     headers = headers,
     body = body,
-    callback = function(res)
-      state.pending = false
-      if res.status ~= 200 then
-        local body = res.body or ""
-        log.debug(scope, "%s", vim.print(body))
-        return
-      end
-      local ok, json = pcall(vim.json.decode, res.body)
-      if not ok then
-        log.debug(scope, "invalid json")
-        return
-      end
-      finish(json)
-      state:save()
-    end,
+    callback = callback,
     on_error = function(err)
       getCurlError(err, scope)
     end,
   })
+  if finish == nil then
+    return handleRes(res, scope)
+  end
 end
 
 --- Login to bootdev with otp code
@@ -81,7 +94,7 @@ M.login = function(code)
     log.debug("auth.login", "Provide a code")
     return
   end
-  makeRequest(
+  M.makeRequest(
     "post",
     "auth.login",
     getAuthUrl() .. "otp/login",
@@ -107,7 +120,7 @@ M.login_with_refresh = function()
     log.debug("auth.login_with_refresh", "need refresh_token")
     return
   end
-  makeRequest(
+  M.makeRequest(
     "post",
     "auth.login_with_refresh",
     getAuthUrl() .. "refresh",
@@ -130,22 +143,16 @@ M.logout = function()
     return
   end
 
-  makeRequest(
-    "post",
-    "auth.login_with_refresh",
-    getAuthUrl() .. "logout",
-    {},
-    ---@param data bootdev.LoginResponse
-    function(data)
-      state.access_token = nil
-      store.set_refresh_token(nil)
-      store.save()
-      state:save()
-      log.notify("auth.logout", vim.log.levels.INFO, true, "Logged out")
-    end,
-    { x_refresh_token = refresh_token },
-    false
-  )
+  M.makeRequest("post", "auth.login_with_refresh", getAuthUrl() .. "logout", {}, function(_)
+    state.access_token = nil
+    store.set_refresh_token(nil)
+    store.save()
+    state:save()
+    log.notify("auth.logout", vim.log.levels.INFO, true, "Logged out")
+  end, { x_refresh_token = refresh_token }, false)
+end
+M.loggedIn = function()
+  return state.access_token ~= nil and state.access_token ~= ""
 end
 
 return M

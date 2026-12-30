@@ -16,14 +16,18 @@
     "MiniTest"
   ],
   "workspace.checkThirdParty": false,
-  "workspace.ignoreDir": [
-    "/lua"
-  ],
   "workspace.library": [
     "/usr/local/share/nvim/runtime/lua",
+    "/usr/share/nvim/runtime/lua",
     ".ci/neovim/share/nvim/runtime/lua",
     "deps/plenary.nvim/lua",
     "deps/mini.nvim/lua",
-    "${3rd}/luv/library"
+    "${3rd}/luv/library",
+    "/home/silve/.local/share/nvim/lazy/ui/nvchad_types",
+    "/home/silve/.local/share/nvim/lazy/lazy.nvim/lua",
+    "/home/silve/.local/share/nvim/lazy/snacks.nvim/lua",
+    "/home/silve/.local/share/nvim/lazy/plenary.nvim/lua",
+    "/home/silve/.local/share/nvim/lazy/bootdev.nvim/lua",
+    "/home/silve/.config/nvim/lua"
   ]
 }

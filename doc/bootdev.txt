@@ -25,13 +25,13 @@ Fields ~
 {debug} `(boolean)` Prints useful logs about what event are triggered, and reasons actions are executed.
 {frontend_url} `(string)` front end url
 {api_url} `(string)`
-{data_location} `(Path)` path to store persistent data
+{data_location} `(string)` path to store persistent data
 Default values:
 >lua
   Bootdev.options = {
     debug = false,
     frontend_url = "https://boot.dev/",
-    api_url = "https://api.boot.dev/",
+    api_url = "https://api.boot.dev/v1/",
     data_location = vim.fn.stdpath("data") .. "/" .. "bootdev",
   }
 
@@ -58,6 +58,7 @@ Fields ~
 {enabled} `(boolean)`
 {pending} `(boolean)` Request being made
 {access_token} `(string?)`
+{lesson} `(Lesson)`
 
 ------------------------------------------------------------------------------
                                                                   *state:init()*
@@ -89,14 +90,6 @@ Return ~
 
 
 ==============================================================================
-------------------------------------------------------------------------------
-                                                                      *defaults*
-                                   `defaults`
-Class ~
-{bootdev.StoreOptions}
-Fields ~
-{refresh_token} `(string?)`
-
 ------------------------------------------------------------------------------
                                                                   *store.init()*
                                  `store.init`()
@@ -135,10 +128,10 @@ Fields ~
 {handle} `(optional)` `(string)`     -- placeholder; ? means it may be nil
 
 ------------------------------------------------------------------------------
-                                                                 *makeRequest()*
-  `makeRequest`({method}, {scope}, {url}, {body}, {finish}, {headers}, {auth})
+                                                               *M.makeRequest()*
+ `M.makeRequest`({method}, {scope}, {url}, {body}, {finish}, {headers}, {auth})
 Parameters ~
-{method} `(string)` HTTP Method of request
+{method} "`(get)`" | "post" HTTP Method of request
 {scope} `(string)` Function which was called
 {url} `(string)`
 {body} `(string|table)`
@@ -152,6 +145,49 @@ Parameters ~
 Login to bootdev with otp code
 Parameters ~
 {code} `(string)` OTP code
+
+
+==============================================================================
+------------------------------------------------------------------------------
+Class ~
+{LessonFile}
+Fields ~
+{name} `(string)`
+{content} `(string)`
+{isHidden} `(boolean)`
+{isReadonly} `(boolean)`
+
+------------------------------------------------------------------------------
+Class ~
+{LessonDataCodeOutput}
+Fields ~
+{readme} `(string)`
+{progLang} `(string)`
+{starterFiles} `(LessonFile)`
+
+------------------------------------------------------------------------------
+Class ~
+{Lesson}
+Fields ~
+{uuid} `(string)`
+{slug} `(string)`
+{type} "`(type_code)`"
+{title} `(string)`
+{courseUUID} `(string)`
+{courseTitle} `(string)`
+{lessonData} `(LessonDataCodeOutput)`
+
+------------------------------------------------------------------------------
+Class ~
+{LessonResponse}
+Fields ~
+{lesson} `(Lesson)`
+
+------------------------------------------------------------------------------
+                                                                 *M.getLesson()*
+                             `M.getLesson`({uuid})
+gets lesson from url
+@param uuid  string
 
 
 ==============================================================================
