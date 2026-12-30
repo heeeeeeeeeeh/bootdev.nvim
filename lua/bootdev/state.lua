@@ -1,16 +1,40 @@
 local log = require("bootdev.util.log")
 
+---@class bootdev.commands.PendingCommands
+---@field lesson boolean
+---@field course boolean
+---@field track boolean
+local pendingCommands = { lesson = false, course = false, track = false }
+
 ---@class bootdev.State
 ---@field enabled boolean
 ---@field pending boolean Request being made
 ---@field access_token string?
-local state = { enabled = false, pending = false, access_token = nil }
+---@field lesson Lesson?
+---@field track Track?
+---@field course Course?
+---@field pendingCommands bootdev.commands.PendingCommands
+local state = {
+  enabled = false,
+  pending = false,
+  access_token = nil,
+  lesson = nil,
+  track = nil,
+  pendingCommands = pendingCommands,
+}
 
 ---Sets the state to its original value.
 ---
 function state:init()
   self.enabled = false
   self.pending = false
+  self.access_token = nil
+  self.lesson = nil
+  self.track = nil
+  self.course = nil
+  self.pendingCommands.lesson = false
+  self.pendingCommands.course = false
+  self.pendingCommands.track = false
 end
 
 ---Saves the state in the global _G.Bootdev.state object.

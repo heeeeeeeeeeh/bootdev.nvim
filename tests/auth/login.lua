@@ -5,27 +5,11 @@ local T = MiniTest.new_set()
 T["auth"] = MiniTest.new_set()
 
 T["auth"]["login posts otp and logs in (live)"] = function()
-  if vim.env.BOOTDEV_LIVE_AUTH ~= "1" then
-    MiniTest.skip("set BOOTDEV_LIVE_AUTH=1 to run live login test")
-  end
-
   Child.lua([[
-
         local code = os.getenv("BOOTDEV_OTP_CODE") or ""
-        _G.__otp_err = nil
-        if code == "" then
-          _G.__otp_err = "no otp from tests/python/get_token.py"
-          return
-        end
-
         package.loaded["bootdev.api.auth"] = nil
         require("bootdev.api.auth").login(code)
   ]])
-
-  local otp_err = Child.lua_get("_G.__otp_err")
-  if otp_err ~= vim.NIL then
-    MiniTest.skip(tostring(otp_err))
-  end
 
   local started = vim.wait(2000, function()
     return Child.lua_get("_G.Bootdev.state.pending") == true

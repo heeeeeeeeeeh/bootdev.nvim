@@ -8,7 +8,7 @@ T["config"]["has defaults"] = function()
   Child.lua([[require("bootdev").setup()]])
   Helpers.expect.config(Child, "debug", false)
   Helpers.expect.config(Child, "frontend_url", "https://boot.dev/")
-  Helpers.expect.config(Child, "api_url", "https://api.boot.dev/")
+  Helpers.expect.config(Child, "api_url", "https://api.boot.dev/v1/")
   Helpers.expect.equality(Child.lua_get("type(_G.Bootdev.config.refresh_token)"), "nil")
   Helpers.expect.equality(Child.lua_get("type(_G.Bootdev.config.data_location)"), "string")
   Helpers.expect.equality(
