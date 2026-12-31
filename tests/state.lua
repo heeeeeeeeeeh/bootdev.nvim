@@ -22,7 +22,7 @@ T["state"]["init resets flags"] = function()
 
   Helpers.expect.state(Child, "enabled", false)
   Helpers.expect.state(Child, "pending", false)
-  Helpers.expect.equality(Child.lua_get("_G.Bootdev.state.access_token"), "tok")
+  Helpers.expect.equality(Child.lua_get("type(_G.Bootdev.state.access_token)"), "nil")
 end
 
 T["state"]["setters and getter work"] = function()
