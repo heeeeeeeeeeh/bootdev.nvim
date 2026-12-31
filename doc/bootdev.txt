@@ -50,6 +50,16 @@ Usage ~
 
 ==============================================================================
 ------------------------------------------------------------------------------
+                                                               *pendingCommands*
+                               `pendingCommands`
+Class ~
+{bootdev.commands.PendingCommands}
+Fields ~
+{lesson} `(boolean)`
+{course} `(boolean)`
+{track} `(boolean)`
+
+------------------------------------------------------------------------------
                                                                          *state*
                                     `state`
 Class ~
@@ -58,7 +68,10 @@ Fields ~
 {enabled} `(boolean)`
 {pending} `(boolean)` Request being made
 {access_token} `(string?)`
-{lesson} `(Lesson)`
+{lesson} `(Lesson?)`
+{track} `(Track?)`
+{course} `(Course?)`
+{pendingCommands} `(bootdev.commands.PendingCommands)`
 
 ------------------------------------------------------------------------------
                                                                   *state:init()*
@@ -135,9 +148,11 @@ Parameters ~
 {scope} `(string)` Function which was called
 {url} `(string)`
 {body} `(string|table)`
-{finish} `(function)` Function to call when server responses
+{finish} `(function?)` Function to call when server responses
 {headers} `(table)`
 {auth} `(boolean)` add Auth header
+Return ~
+`(any)`
 
 ------------------------------------------------------------------------------
                                                                      *M.login()*
@@ -148,6 +163,39 @@ Parameters ~
 
 
 ==============================================================================
+------------------------------------------------------------------------------
+Class ~
+{Course}
+Fields ~
+{uuid} `(string)`
+{title} `(string)`
+{shortDesc} `(string)`
+{metaDesc} `(string)`
+{chapters} `(Chapter[])`
+
+------------------------------------------------------------------------------
+Class ~
+{Chapter}
+Fields ~
+{uuid} `(string)`
+{title} `(string)`
+{slug} `(string)`
+{desc} `(string)`
+{lessons} `(Lesson[])`
+
+------------------------------------------------------------------------------
+                                                                 *M.getCourse()*
+                             `M.getCourse`({uuid})
+get course from uuid
+@return Course
+
+
+==============================================================================
+------------------------------------------------------------------------------
+                                                          *getStaticLessonUrl()*
+                          `getStaticLessonUrl`({uuid})
+get lesson from endpoint that does not req auth
+
 ------------------------------------------------------------------------------
 Class ~
 {LessonFile}
@@ -173,6 +221,9 @@ Fields ~
 {slug} `(string)`
 {type} "`(type_code)`"
 {title} `(string)`
+{chapterUUID} `(string)`
+{chapterTitle} `(string)`
+{chapterSlug} `(string)`
 {courseUUID} `(string)`
 {courseTitle} `(string)`
 {lessonData} `(LessonDataCodeOutput)`
@@ -188,6 +239,64 @@ Fields ~
                              `M.getLesson`({uuid})
 gets lesson from url
 @param uuid  string
+
+
+==============================================================================
+------------------------------------------------------------------------------
+Class ~
+{Track}
+Fields ~
+{uuid} `(string)`
+{slug} `(string)`
+{title} `(string)`
+{shortDesc} `(string)`
+{metaDesc} `(string)`
+{courses} `(Course[])`
+
+------------------------------------------------------------------------------
+                                                                 *getTrackUrl()*
+                                `getTrackUrl`()
+Class ~
+{TracksResponse}
+Fields ~
+{tracks} `(Track[])`
+
+------------------------------------------------------------------------------
+                                                                 *M.getTracks()*
+                                `M.getTracks`()
+get list of tracks
+@return Track[]
+
+------------------------------------------------------------------------------
+                                                                  *M.getTrack()*
+                              `M.getTrack`({slug})
+get info for track given its uuid
+@param slug string slug for track
+@return Track
+
+
+==============================================================================
+------------------------------------------------------------------------------
+                                                              *M.selectCourse()*
+                          `M.selectCourse`({courses})
+Parameters ~
+{courses} `(Course[])`
+
+
+==============================================================================
+------------------------------------------------------------------------------
+                                                              *M.selectLesson()*
+                          `M.selectLesson`({courses})
+Parameters ~
+{courses} `(Lesson[])`
+
+
+==============================================================================
+------------------------------------------------------------------------------
+                                                               *M.selectTrack()*
+                           `M.selectTrack`({tracks})
+Parameters ~
+{tracks} `(Track[])`
 
 
 ==============================================================================
