@@ -1,17 +1,22 @@
+import time
+import warnings
 from os import environ, wait
 from secrets import choice
-import warnings
 
 from pyotp import totp
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException
 from pyotp.totp import TOTP
+from selenium import webdriver
+from selenium.common.exceptions import TimeoutException, NoSuchElementException
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
 
+MAX_TRIES = 4
+RETRY_COOLDOWN = 5
 options = webdriver.ChromeOptions()
-options.add_argument("--headless=new")
+options.page_load_strategy = "eager"
+if not environ.get("DISPLAY", None) and not environ.get("WAYLAND_DISPLAY"):
+    options.add_argument("--headless=new")
 options.add_argument("--window-size=1920,1080")
 options.add_argument("--no-sandbox")
 options.add_argument("--disable-dev-shm-usage")
@@ -25,7 +30,6 @@ for name in ("loopback-network", "clipboard-read", "clipboard-write"):
             "setting": "granted",
         },
     )
-chrome.get("https://boot.dev/")
 warnings.simplefilter("ignore")
 
 
@@ -47,9 +51,25 @@ def submit_form():
     ).click()
 
 
+def check_code_used():
+    try:
+        WebDriverWait(chrome, 5).until(
+            EC.visibility_of_element_located(
+                (
+                    By.XPATH,
+                    "//div[contains(concat(' ', normalize-space(@class), ' '), ' js-flash-alert ')] [contains(., 'two-factor code you entered has already been used')]",
+                )
+            )
+        )
+    except TimeoutException:
+        return
+    raise Exception("otp code already used")
+
+
 def get_token():
     totp = TOTP(environ["BOOTDEV_OTP"])
     set_input("app_otp", totp.now())
+    check_code_used()
 
 
 def authorize():
@@ -76,8 +96,19 @@ def github_login():
     authorize()
 
 
+def check_loggedin():
+    try:
+        chrome.find_element(
+            By.XPATH, "//p[text()='You are not logged in, please do so to get a code.']"
+        )
+    except NoSuchElementException:
+        return
+    raise Exception("Not loggedin")
+
+
 def get_code():
     chrome.get("https://boot.dev/cli/login")
+    check_loggedin()
     elem = WebDriverWait(chrome, 15).until(
         EC.visibility_of_element_located(
             (By.XPATH, "//button[@aria-label='Copy to clipboard']")
@@ -88,11 +119,23 @@ def get_code():
 
 
 def main():
-    click_sign_in_button()
-    github_login()
+    loggedin = False
+    try:
+        chrome.get("https://boot.dev/")
+    except TimeoutException:
+        loggedin = True
+    if not loggedin:
+        click_sign_in_button()
+        github_login()
     environ["BOOTDEV_OTP_CODE"] = get_code()
     print(get_code())
 
 
 if __name__ == "__main__":
-    main()
+    for _ in range(MAX_TRIES):
+        try:
+            main()
+            break
+        except Exception as e:
+            print(e)
+            time.sleep(RETRY_COOLDOWN)
