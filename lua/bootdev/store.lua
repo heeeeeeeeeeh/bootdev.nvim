@@ -6,13 +6,15 @@ local function getStorePath()
   return Path:new(options.data_location):joinpath("store.json")
 end
 
----@class bootdev.StoreOptions
----@field refresh_token string?
 local defaults = {
   refresh_token = nil,
+  lastLesson = nil,
 }
 
 local store = {
+  ---@class bootdev.StoreOptions
+  ---@field refresh_token string?
+  ---@field lastLesson string?
   options = vim.deepcopy(defaults),
 }
 
