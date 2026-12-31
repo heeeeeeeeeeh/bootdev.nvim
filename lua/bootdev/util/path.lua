@@ -1,7 +1,7 @@
 local M = {}
 local Path = require("plenary.path")
 
----@param path Path
+---@param path Path|string
 M.makeDir = function(path)
   if type(path) == "string" then
     path = Path:new(path)
