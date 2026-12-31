@@ -304,7 +304,7 @@ Parameters ~
                                                                    *M.makeDir()*
                               `M.makeDir`({path})
 Parameters ~
-{path} `(Path)`
+{path} `(Path|string)`
 
 ------------------------------------------------------------------------------
                                                                   *M.makeFile()*
