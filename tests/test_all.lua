@@ -39,9 +39,17 @@ local T = MiniTest.new_set({
 T["main"] = require("tests.main")
 T["API"] = require("tests.API")
 T["commands"] = require("tests.commands")
+T["commands.select"] = require("tests.commands_select")
 T["config"] = require("tests.config")
 T["state"] = require("tests.state")
 T["util.path"] = require("tests.util_path")
+T["util.lesson"] = require("tests.util_lesson")
+T["api.track"] = require("tests.api_track")
+T["api.course"] = require("tests.api_course")
+T["api.lesson"] = require("tests.api_lesson")
+T["ui.track"] = require("tests.ui_track")
+T["ui.course"] = require("tests.ui_course")
+T["ui.lesson"] = require("tests.ui_lesson")
 T["auth"] = require("tests.auth.login")
 
 return T

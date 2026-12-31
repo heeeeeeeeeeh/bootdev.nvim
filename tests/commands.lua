@@ -12,6 +12,18 @@ T["commands"]["init registers BootdevLogin and remove unregisters it"] = functio
   Helpers.expect.equality(Child.lua_get("vim.fn.exists(':BootdevLogin')"), 0)
 end
 
+T["commands"]["init registers selection commands and remove unregisters them"] = function()
+  Child.lua([[require("bootdev.commands").init()]])
+  Helpers.expect.equality(Child.lua_get("vim.fn.exists(':BootdevSelectTrack')"), 2)
+  Helpers.expect.equality(Child.lua_get("vim.fn.exists(':BootdevSelectCourse')"), 2)
+  Helpers.expect.equality(Child.lua_get("vim.fn.exists(':BootdevSelectLesson')"), 2)
+
+  Child.lua([[require("bootdev.commands").remove()]])
+  Helpers.expect.equality(Child.lua_get("vim.fn.exists(':BootdevSelectTrack')"), 0)
+  Helpers.expect.equality(Child.lua_get("vim.fn.exists(':BootdevSelectCourse')"), 0)
+  Helpers.expect.equality(Child.lua_get("vim.fn.exists(':BootdevSelectLesson')"), 0)
+end
+
 T["commands"]["login command opens virtual browser and passes its otp to auth.login"] = function()
   Child.lua([[
         local virtual_browser = { otp = " 123456 " }
