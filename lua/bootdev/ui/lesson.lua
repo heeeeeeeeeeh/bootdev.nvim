@@ -12,7 +12,8 @@ M.selectLesson = function(courses)
   ---@param item Lesson
   opts.preview_item = function(item)
     local buff = vim.api.nvim_create_buf(false, true)
-    vim.api.nvim_buf_set_lines(buff, 0, 0, false, item.lessonData.readme)
+    local lines = vim.split((item.lessonData and item.lessonData.readme) or "", "\n", { plain = true })
+    vim.api.nvim_buf_set_lines(buff, 0, 0, false, lines)
     vim.bo[buff].bufhidden = "wipe"
     vim.bo[buff].filetype = "markdown"
     return { buff = buff }

@@ -4,30 +4,6 @@ local T = MiniTest.new_set()
 
 T["auth"] = MiniTest.new_set()
 
-T["auth"]["login posts otp and logs in (live)"] = function()
-  Child.lua([[
-        local code = os.getenv("BOOTDEV_OTP_CODE") or ""
-        package.loaded["bootdev.api.auth"] = nil
-        require("bootdev.api.auth").login(code)
-  ]])
-
-  local started = vim.wait(2000, function()
-    return Child.lua_get("_G.Bootdev.state.pending") == true
-      or Child.lua_get("type(_G.Bootdev.state.access_token)") == "string"
-  end, 50)
-  MiniTest.expect.equality(started, true)
-
-  local done = vim.wait(15000, function()
-    return Child.lua_get("_G.Bootdev.state.pending") == false
-  end, 100)
-  MiniTest.expect.equality(done, true)
-  Helpers.expect.equality(Child.lua_get("type(_G.Bootdev.state.access_token)"), "string")
-  Helpers.expect.equality(
-    Child.lua_get("type(require('bootdev.store').options.refresh_token)"),
-    "string"
-  )
-end
-
 T["auth"]["login posts otp and stores access token"] = function()
   Child.lua([[
         local calls = {}
