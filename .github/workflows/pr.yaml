@@ -10,6 +10,7 @@ jobs:
     if: ${{ github.event.sender.type != 'Bot' }}
     runs-on: ubuntu-latest
     permissions:
+      checks: write
       contents: read
       issues: write
       pull-requests: write
@@ -41,7 +42,7 @@ jobs:
             -e GITHUB_REPOSITORY -e GITHUB_REF -e GITHUB_SHA \
             -e GITHUB_ACTOR -e GITHUB_API_URL -e GITHUB_SERVER_URL \
             -e GITHUB_RUN_ID -e GITHUB_WORKFLOW -e GITHUB_JOB \
-            -v "$GITHUB_EVENT_PATH:$GITHUB_EVENT_PATH:ro" \
+            -e GITHUB_OUTPUT -v "$GITHUB_EVENT_PATH:$GITHUB_EVENT_PATH:ro" \
             -e "config.model=openai/local-model" \
             -e "config.fallback_models=[]" \
             -e "config.custom_model_max_tokens=48000" \
@@ -55,7 +56,7 @@ jobs:
             -e "pr_reviewer.require_merge_recommendation=true" \
             -e "pr_reviewer.persistent_finding_state=false" \
             -e "github_action_config.auto_review=true" \
-            -e "pr_reviewer.require_risk_assessment = true" \
+            -e "pr_reviewer.require_risk_assessment=true" \
             -e "pr_reviewer.publish_merge_recommendation_status=true" \
             -e "github_action_config.auto_describe=true" \
             -e "github_action_config.auto_improve=true" \
