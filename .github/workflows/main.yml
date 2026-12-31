@@ -82,13 +82,11 @@ jobs:
           version: ${{ matrix.neovim_version }}
 
       - name: setup Python for live auth
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3'
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
 
       - name: install Python auth dependencies
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3'
         run: python -m pip install "pyotp>=2.12.5" "selenium>=4.55.0"
 
       - name: run luals
@@ -140,13 +138,11 @@ jobs:
           neovim: true
           version: nightly
       - name: setup Python for live auth
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3'
         uses: actions/setup-python@v5
         with:
           python-version: "3.14"
 
       - name: install Python auth dependencies
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3'
         run: python -m pip install "pyotp>=2.12.5" "selenium>=4.55.0"
 
 
