@@ -54,7 +54,7 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-    environment: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.neovim_version == 'v0.11.3') && 'Github creds' || null }}
+    environment: 'Github creds'
     strategy:
       matrix:
         neovim_version: ['v0.9.5', 'v0.10.1', 'v0.11.3']
@@ -109,6 +109,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 1
     continue-on-error: true
+    environment: 'Github creds'
 
     steps:
       - uses: actions/checkout@v4
