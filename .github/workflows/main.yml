@@ -56,7 +56,6 @@ jobs:
       contents: read
     environment: 'Github creds'
     strategy:
-      max-parallel: 1
       fail-fast: false   # keep going if one version fails
       matrix:
         neovim_version: ['v0.9.5', 'v0.10.1', 'v0.11.3']
