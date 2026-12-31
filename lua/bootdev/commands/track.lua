@@ -11,7 +11,6 @@ M.BootdevSelectTrack = function()
   end
   state.course = nil
   state.lesson = nil
-  ---@type vim.ui.select.Opts
   trackUI.selectTrack(tracks)
 end
 

@@ -1,6 +1,6 @@
 local auth = require("bootdev.api.auth")
 local state = require("bootdev.state")
-M = {}
+local M = {}
 
 ---@class Track
 ---@field uuid string
