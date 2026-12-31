@@ -11,8 +11,10 @@ from selenium.common.exceptions import TimeoutException
 from pyotp.totp import TOTP
 
 options = webdriver.ChromeOptions()
-# options.add_argument("--headless=new")
-# options.add_argument("--window-size=1920,1080")
+options.add_argument("--headless=new")
+options.add_argument("--window-size=1920,1080")
+options.add_argument("--no-sandbox")
+options.add_argument("--disable-dev-shm-usage")
 chrome = webdriver.Chrome(options=options)
 for name in ("loopback-network", "clipboard-read", "clipboard-write"):
     chrome.execute_cdp_cmd(
