@@ -11,7 +11,7 @@ M.selectTrack = function(tracks)
   ---@param item Track
   opts.preview_item = function(item)
     local buff = vim.api.nvim_create_buf(false, true)
-    vim.api.nvim_buf_set_lines(buff, 0, 0, false, item.metaDesc)
+    vim.api.nvim_buf_set_lines(buff, 0, 0, false, vim.split(item.metaDesc or "", "\n", { plain = true }))
     vim.bo[buff].bufhidden = "wipe"
     return { buff = buff }
   end
