@@ -75,6 +75,7 @@ Fields ~
 {tab_id} `(number?)`
 {readBuf} `(number?)`
 {fileBufs} `(number[])`
+{readWinId} `(number?)`
 
 ------------------------------------------------------------------------------
                                                                   *state:init()*
