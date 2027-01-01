@@ -14,6 +14,9 @@ local pendingCommands = { lesson = false, course = false, track = false }
 ---@field track Track?
 ---@field course Course?
 ---@field pendingCommands bootdev.commands.PendingCommands
+---@field tab_id number?
+---@field readBuf number?
+---@field fileBufs number[]
 local state = {
   enabled = false,
   pending = false,
@@ -21,6 +24,9 @@ local state = {
   lesson = nil,
   track = nil,
   pendingCommands = pendingCommands,
+  tab_id = nil,
+  readWinId = nil,
+  fileBufs = {},
 }
 
 ---Sets the state to its original value.
@@ -35,6 +41,7 @@ function state:init()
   self.pendingCommands.lesson = false
   self.pendingCommands.course = false
   self.pendingCommands.track = false
+  self.tab_id = nil
 end
 
 ---Saves the state in the global _G.Bootdev.state object.

@@ -2,6 +2,7 @@ local Path = require("plenary.path")
 local auth = require("bootdev.api.auth")
 local store = require("bootdev.store")
 local state = require("bootdev.state")
+local lessonUtil = require("bootdev.util.lesson")
 
 --- get lesson from endpoint that does not req auth
 local getStaticLessonUrl = function(uuid)
@@ -19,7 +20,7 @@ local M = {}
 ---@class LessonDataCodeOutput
 ---@field readme string
 ---@field progLang string
----@field starterFiles LessonFile
+---@field starterFiles LessonFile[]
 
 ---@class Lesson
 ---@field uuid string
@@ -31,7 +32,7 @@ local M = {}
 ---@field chapterSlug string
 ---@field courseUUID string
 ---@field courseTitle string
----@field lessonData LessonDataCodeOutput
+---@field lessonDataCodeOutput LessonDataCodeOutput
 
 ---@class LessonResponse
 ---@field lesson Lesson
@@ -54,6 +55,7 @@ M.getLesson = function(uuid)
       state.lesson = lesson
       store:save()
       state:save()
+      vim.schedule(lessonUtil.openLession)
     end,
     {},
     false
