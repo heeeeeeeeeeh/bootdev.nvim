@@ -13,7 +13,8 @@
   "diagnostics.globals": [
     "vim",
     "Bootdev",
-    "MiniTest"
+    "MiniTest",
+    "Snacks"
   ],
   "workspace.checkThirdParty": false,
   "workspace.library": [
