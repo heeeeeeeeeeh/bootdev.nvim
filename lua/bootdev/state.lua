@@ -17,6 +17,7 @@ local pendingCommands = { lesson = false, course = false, track = false }
 ---@field tab_id number?
 ---@field readBuf number?
 ---@field fileBufs number[]
+---@field readWinId number?
 local state = {
   enabled = false,
   pending = false,
