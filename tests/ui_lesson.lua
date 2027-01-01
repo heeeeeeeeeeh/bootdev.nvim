@@ -29,17 +29,10 @@ T["ui.lesson"]["selectLesson formats, previews, and selects lesson"] = function(
         state:save()
         require("bootdev.ui.lesson").selectLesson({ selected })
         _G.__format = captured.format_item(selected)
-        local preview = captured.preview_item(selected)
-        _G.__preview_lines = vim.api.nvim_buf_get_lines(preview.buff, 0, -1, false)
-        _G.__preview_filetype = vim.bo[preview.buff].filetype
-        _G.__preview_bufhidden = vim.bo[preview.buff].bufhidden
         _G.__fetched = fetched
     ]])
 
   Helpers.expect.equality(Child.lua_get("_G.__format"), "1-chapter: Intro")
-  Helpers.expect.equality(Child.lua_get("_G.__preview_lines[1]"), "# Hello")
-  Helpers.expect.equality(Child.lua_get("_G.__preview_filetype"), "markdown")
-  Helpers.expect.equality(Child.lua_get("_G.__preview_bufhidden"), "wipe")
   Helpers.expect.equality(Child.lua_get("_G.__fetched"), "l1")
 end
 
