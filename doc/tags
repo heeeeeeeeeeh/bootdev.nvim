@@ -3,8 +3,11 @@ Bootdev.enable()	bootdev.txt	/*Bootdev.enable()*
 Bootdev.options	bootdev.txt	/*Bootdev.options*
 Bootdev.setup()	bootdev.txt	/*Bootdev.setup()*
 Bootdev.toggle()	bootdev.txt	/*Bootdev.toggle()*
+M.createStarterFiles()	bootdev.txt	/*M.createStarterFiles()*
 M.getCourse()	bootdev.txt	/*M.getCourse()*
 M.getLesson()	bootdev.txt	/*M.getLesson()*
+M.getLessonData()	bootdev.txt	/*M.getLessonData()*
+M.getReadme()	bootdev.txt	/*M.getReadme()*
 M.getTrack()	bootdev.txt	/*M.getTrack()*
 M.getTracks()	bootdev.txt	/*M.getTracks()*
 M.login()	bootdev.txt	/*M.login()*

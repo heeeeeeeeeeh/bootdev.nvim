@@ -72,6 +72,9 @@ Fields ~
 {track} `(Track?)`
 {course} `(Course?)`
 {pendingCommands} `(bootdev.commands.PendingCommands)`
+{tab_id} `(number?)`
+{readBuf} `(number?)`
+{fileBufs} `(number[])`
 
 ------------------------------------------------------------------------------
                                                                   *state:init()*
@@ -211,7 +214,7 @@ Class ~
 Fields ~
 {readme} `(string)`
 {progLang} `(string)`
-{starterFiles} `(LessonFile)`
+{starterFiles} `(LessonFile[])`
 
 ------------------------------------------------------------------------------
 Class ~
@@ -226,7 +229,7 @@ Fields ~
 {chapterSlug} `(string)`
 {courseUUID} `(string)`
 {courseTitle} `(string)`
-{lessonData} `(LessonDataCodeOutput)`
+{lessonDataCodeOutput} `(LessonDataCodeOutput)`
 
 ------------------------------------------------------------------------------
 Class ~
@@ -297,6 +300,25 @@ Parameters ~
                            `M.selectTrack`({tracks})
 Parameters ~
 {tracks} `(Track[])`
+
+
+==============================================================================
+------------------------------------------------------------------------------
+                                                             *M.getLessonData()*
+                              `M.getLessonData`()
+Return the lesson data in Lesson object
+@return LessonDataCodeOutput
+
+------------------------------------------------------------------------------
+                                                                 *M.getReadme()*
+                                `M.getReadme`()
+Return the readme in lesson
+@return string
+
+------------------------------------------------------------------------------
+                                                        *M.createStarterFiles()*
+                            `M.createStarterFiles`()
+create and open files
 
 
 ==============================================================================
